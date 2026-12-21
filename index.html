@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>검수완료확인서</title>
+    <title>자동 검수완료확인서 및 사진대지생성기</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -60,7 +60,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">제목</label>
-                        <input type="text" id="docTitle" value=" " oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="text" id="docTitle" value="" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">작성일자</label>
@@ -68,11 +68,11 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">사용자</label>
-                        <input type="text" id="docUser" value="다림프롬텍" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="text" id="docUser" value="" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">부서</label>
-                        <input type="text" id="docDept" value="연구개발" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="text" id="docDept" value="" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">구입코드</label>
@@ -84,7 +84,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">거래처명</label>
-                        <input type="text" id="docVendor" value="주식회사" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="text" id="docVendor" value="" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">결제방법</label>
@@ -92,7 +92,7 @@
                     </div>
                     <div class="col-span-2">
                         <label class="block text-xs font-medium text-slate-600 mb-1">계좌번호</label>
-                        <input type="text" id="docAccount" value="은행" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="text" id="docAccount" value="" oninput="updatePreview()" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                 </div>
             </div>
@@ -148,19 +148,19 @@
 
                 <div class="mb-4 flex items-center gap-2 text-sm font-semibold">
                     <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-xs">제목</span>
-                    <span id="previewTitle" class="border-b border-dashed border-slate-400 pb-0.5 flex-1 text-base"> </span>
+                    <span id="previewTitle" class="border-b border-dashed border-slate-400 pb-0.5 flex-1 text-base"></span>
                 </div>
 
                 <table class="w-full text-xs mb-6 border-collapse text-center">
                     <tr>
                         <td class="bg-slate-100 font-semibold py-2 w-24">사 용 자</td>
-                        <td id="previewUser" class="py-2 text-left px-3">다림프롬텍</td>
+                        <td id="previewUser" class="py-2 text-left px-3"></td>
                         <td class="bg-slate-100 font-semibold py-2 w-24">작성일자</td>
                         <td id="previewDate" class="py-2 px-3">2026-03-27</td>
                     </tr>
                     <tr>
                         <td class="bg-slate-100 font-semibold py-2">부 서</td>
-                        <td id="previewDept" class="py-2 text-left px-3">연구개발</td>
+                        <td id="previewDept" class="py-2 text-left px-3"></td>
                         <td class="bg-slate-100 font-semibold py-2">구입코드</td>
                         <td id="previewCode" class="py-2 px-3">DFA-OA</td>
                     </tr>
@@ -173,7 +173,7 @@
                 <table class="w-full text-xs mb-6 border-collapse text-center">
                     <tr>
                         <td class="bg-slate-100 font-semibold py-2 w-24">거래처명</td>
-                        <td id="previewVendor" class="py-2 text-left px-3">주식회사</td>
+                        <td id="previewVendor" class="py-2 text-left px-3"></td>
                         <td class="bg-slate-100 font-semibold py-2 w-24">금액 (최종총액)</td>
                         <td id="previewTotalSum" class="py-2 text-right px-3 font-bold text-indigo-700">0</td>
                     </tr>
@@ -181,7 +181,7 @@
                         <td class="bg-slate-100 font-semibold py-2">결제방법</td>
                         <td id="previewMethod" class="py-2 text-left px-3">계좌이체</td>
                         <td class="bg-slate-100 font-semibold py-2">계좌번호</td>
-                        <td id="previewAccount" class="py-2 text-left px-3">은행</td>
+                        <td id="previewAccount" class="py-2 text-left px-3"></td>
                     </tr>
                 </table>
 
@@ -340,7 +340,7 @@
             let totalAmount = 0;
             let totalVat = 0;
 
-            for (let i = 0; i < 15; i++) {
+            for (let i = 0; i < 16; i++) {
                 const item = items[i] || { name: '', qty: 0, unitPrice: 0 };
                 const amount = item.qty * item.unitPrice;
                 const vat = Math.floor(amount * 0.1);
